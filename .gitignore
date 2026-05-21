@@ -1,0 +1,9 @@
+node_modules/
+.env
+credentials.json
+.calendar-token*.json
+.chrome-profile*/
+client_secret*.json
+captures/
+*.log
+.DS_Store

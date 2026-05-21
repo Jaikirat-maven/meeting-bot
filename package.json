@@ -1,0 +1,22 @@
+{
+  "name": "google-meet-audio-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal Google Meet bot that joins a meeting and streams per-media-element PCM audio.",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "receiver": "node --env-file-if-exists=.env src/receiver.js",
+    "login": "node --env-file-if-exists=.env src/login.js",
+    "calendar:auth": "node --env-file-if-exists=.env src/calendar-auth.js",
+    "calendar:watch": "node --env-file-if-exists=.env src/calendar-runner.js",
+    "check": "node --check src/index.js && node --check src/receiver.js && node --check src/login.js && node --check src/chrome.js && node --check src/calendar.js && node --check src/calendar-auth.js && node --check src/calendar-runner.js && node --check src/browser-capture.js && node --check scripts/smoke-capture.js",
+    "smoke:capture": "node scripts/smoke-capture.js"
+  },
+  "dependencies": {
+    "@google-cloud/local-auth": "^3.0.1",
+    "googleapis": "^172.0.0",
+    "playwright-core": "^1.56.1",
+    "ws": "^8.18.3"
+  }
+}
